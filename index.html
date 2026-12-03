@@ -1,0 +1,429 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>2026 연말정산 · 12월 마감 놓친 환급 체크기</title>
+<meta name="description" content="직장인·3.3% 프리랜서·병행 대상별로 12월 31일 전에 꼭 챙길 연말정산 공제 항목을 1분 만에 체크하세요.">
+<meta property="og:title" content="2026 연말정산 · 12월 마감 놓친 환급 체크기">
+<meta property="og:description" content="연금저축·IRP, 고향사랑기부, 월세, 카드 25% 전략, 경정청구까지 — 12/31 전 할 일 1분 체크">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#ffffff">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🧾</text></svg>">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<style>
+  :root{
+    --bg:#f2f4f6; --card:#ffffff; --text:#191f28; --sub:#4e5968; --muted:#8b95a1;
+    --line:#e5e8eb; --blue:#3182f6; --blue-weak:#e8f3ff; --blue-dark:#1b64da;
+    --green:#00a661; --orange:#ff8a00; --orange-weak:#fff4e6; --red:#f04452;
+    --radius:20px;
+  }
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  html,body{margin:0;padding:0}
+  body{
+    font-family:"Pretendard Variable",Pretendard,-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;
+    background:var(--bg); color:var(--text); line-height:1.5; letter-spacing:-0.01em;
+    -webkit-font-smoothing:antialiased;
+  }
+  .wrap{max-width:480px;margin:0 auto;padding:20px 16px calc(40px + env(safe-area-inset-bottom))}
+  header{padding:12px 4px 20px}
+  .dday{display:inline-flex;align-items:center;gap:6px;background:var(--blue-weak);color:var(--blue);
+    font-weight:700;font-size:13px;padding:6px 10px;border-radius:999px}
+  h1{font-size:26px;line-height:1.3;margin:14px 0 8px;font-weight:800;letter-spacing:-0.03em}
+  .lead{color:var(--sub);font-size:15px;margin:0}
+  .card{background:var(--card);border-radius:var(--radius);padding:22px 20px;margin-bottom:12px}
+  .card h2{font-size:18px;margin:0 0 4px;font-weight:700}
+  .card .hint{color:var(--muted);font-size:13px;margin:0 0 16px}
+  /* segmented target */
+  .seg{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;background:var(--bg);padding:4px;border-radius:14px}
+  .seg button{border:0;background:transparent;font:inherit;font-size:14px;font-weight:600;color:var(--sub);
+    padding:12px 4px;border-radius:11px;cursor:pointer;transition:all .15s}
+  .seg button[aria-pressed="true"]{background:#fff;color:var(--text);box-shadow:0 1px 4px rgba(0,0,0,.08)}
+  .target-note{margin-top:12px;font-size:13px;color:var(--sub);background:var(--bg);border-radius:12px;padding:10px 12px}
+  /* checklist */
+  .item{display:flex;gap:14px;align-items:flex-start;padding:16px 0;border-top:1px solid var(--line);cursor:pointer}
+  .item:first-of-type{border-top:0;padding-top:4px}
+  .item input{position:absolute;opacity:0;pointer-events:none}
+  .box{flex:0 0 26px;height:26px;border-radius:8px;border:2px solid #d1d6db;display:grid;place-items:center;
+    transition:all .15s;margin-top:1px}
+  .box svg{width:16px;height:16px;opacity:0;transition:opacity .15s}
+  .item input:checked + .box{background:var(--blue);border-color:var(--blue)}
+  .item input:checked + .box svg{opacity:1}
+  .item input:focus-visible + .box{outline:3px solid #90c2ff;outline-offset:2px}
+  .item .t{font-weight:700;font-size:16px;display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+  .item .d{color:var(--sub);font-size:14px;margin-top:2px}
+  .badge{font-size:11px;font-weight:700;padding:2px 7px;border-radius:6px;background:var(--blue-weak);color:var(--blue)}
+  .badge.warn{background:var(--orange-weak);color:var(--orange)}
+  .badge.new{background:#e5f8ef;color:var(--green)}
+  .item.limited .t span.name{color:var(--muted)}
+  .item .tnote{font-size:12.5px;color:var(--orange);margin-top:4px}
+  .selall{display:flex;justify-content:space-between;align-items:center;margin-bottom:6px}
+  .linkbtn{border:0;background:none;color:var(--blue);font:inherit;font-size:13px;font-weight:600;cursor:pointer;padding:6px 0}
+  /* primary button */
+  .btn{display:block;width:100%;border:0;border-radius:16px;padding:17px;font:inherit;font-size:17px;font-weight:700;cursor:pointer;transition:transform .05s,background .15s}
+  .btn:active{transform:scale(.98)}
+  .btn-primary{background:var(--blue);color:#fff}
+  .btn-primary:hover{background:var(--blue-dark)}
+  .btn-primary:disabled{background:#c9dffd;cursor:not-allowed}
+  .btn-sub{background:var(--blue-weak);color:var(--blue)}
+  .sticky{position:sticky;bottom:0;padding:12px 0 calc(12px + env(safe-area-inset-bottom));
+    background:linear-gradient(to bottom,rgba(242,244,246,0),var(--bg) 30%);margin:0 -4px;z-index:5}
+  /* result */
+  #result{display:none;scroll-margin-top:16px}
+  #result.show{display:block;animation:up .35s ease}
+  @keyframes up{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+  .result-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:14px}
+  .count{font-size:13px;color:var(--blue);font-weight:700;background:var(--blue-weak);padding:4px 10px;border-radius:999px}
+  .action{display:flex;gap:12px;padding:14px 0;border-top:1px solid var(--line)}
+  .action:first-child{border-top:0;padding-top:0}
+  .num{flex:0 0 26px;height:26px;border-radius:50%;background:var(--text);color:#fff;font-size:13px;font-weight:700;display:grid;place-items:center;margin-top:1px}
+  .action .at{font-weight:700;font-size:15.5px}
+  .action .ad{font-size:14px;color:var(--sub);margin-top:3px}
+  .action .deadline{display:inline-block;font-size:12px;font-weight:700;color:var(--red);margin-top:6px}
+  .empty{color:var(--muted);font-size:14px;text-align:center;padding:12px 0}
+  .notice{font-size:12.5px;color:var(--muted);background:var(--bg);border-radius:12px;padding:12px 14px;margin:16px 0}
+  .extra{font-size:13.5px;color:var(--sub);background:var(--orange-weak);border-radius:12px;padding:12px 14px;margin-bottom:14px}
+  .btn-row{display:grid;gap:8px}
+  /* banners */
+  .section-label{font-size:13px;color:var(--muted);font-weight:600;margin:24px 4px 10px;display:flex;justify-content:space-between}
+  .banner{display:flex;flex-direction:column;gap:12px;background:var(--card);border-radius:var(--radius);padding:18px;margin-bottom:10px;border:1px solid transparent;transition:border-color .15s}
+  .banner:hover{border-color:var(--line)}
+  .banner-top{display:flex;gap:14px;align-items:center;text-decoration:none;color:inherit}
+  .icon{flex:0 0 48px;height:48px;border-radius:14px;display:grid;place-items:center;font-size:24px}
+  .icon.pk{background:#eafaf0}.icon.mu{background:#eef0ff}
+  .banner .bt{font-weight:700;font-size:15.5px}
+  .banner .bd{font-size:13px;color:var(--sub);margin-top:1px}
+  .arrow{margin-left:auto;color:#b0b8c1;font-size:20px}
+  .code-row{display:flex;align-items:center;gap:8px;background:var(--bg);border-radius:12px;padding:6px 6px 6px 14px}
+  .code-row .lbl{font-size:12px;color:var(--muted)}
+  .code-row code{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-weight:700;font-size:15px;letter-spacing:.04em;color:var(--text)}
+  .copy-code{margin-left:auto;border:0;background:#fff;color:var(--blue);font:inherit;font-weight:700;font-size:13px;padding:9px 14px;border-radius:9px;cursor:pointer;box-shadow:0 1px 2px rgba(0,0,0,.06)}
+  footer{font-size:12px;color:var(--muted);text-align:center;margin-top:28px;line-height:1.7}
+  footer a{color:var(--muted)}
+  /* toast */
+  .toast{position:fixed;left:50%;bottom:calc(28px + env(safe-area-inset-bottom));transform:translate(-50%,20px);
+    background:rgba(25,31,40,.92);color:#fff;font-size:14px;font-weight:600;padding:12px 18px;border-radius:12px;
+    opacity:0;pointer-events:none;transition:all .25s;z-index:50;white-space:nowrap}
+  .toast.show{opacity:1;transform:translate(-50%,0)}
+  @media (min-width:520px){ h1{font-size:28px} .wrap{padding-top:36px} }
+</style>
+</head>
+<body>
+<main class="wrap">
+  <header>
+    <span class="dday" id="dday">12월 31일까지</span>
+    <h1>2026 연말정산<br>12월 마감 놓친 환급 체크기</h1>
+    <p class="lead">올해 안에 해야 공제받는 항목만 골랐어요. 1분이면 끝나요.</p>
+  </header>
+
+  <section class="card" aria-labelledby="t-target">
+    <h2 id="t-target">1. 나는 어떤 소득이 있나요?</h2>
+    <p class="hint">대상에 따라 받을 수 있는 공제가 달라요</p>
+    <div class="seg" role="group" aria-label="대상 선택">
+      <button type="button" data-target="emp" aria-pressed="true">직장인</button>
+      <button type="button" data-target="free" aria-pressed="false">3.3% 프리랜서</button>
+      <button type="button" data-target="both" aria-pressed="false">병행</button>
+    </div>
+    <div class="target-note" id="targetNote"></div>
+  </section>
+
+  <section class="card" aria-labelledby="t-check">
+    <div class="selall">
+      <h2 id="t-check">2. 챙길 항목을 체크하세요</h2>
+      <button type="button" class="linkbtn" id="toggleAll">전체 선택</button>
+    </div>
+    <p class="hint">나에게 해당되거나 올해 안에 해볼 항목을 체크</p>
+    <div id="list"></div>
+  </section>
+
+  <div class="sticky">
+    <button type="button" class="btn btn-primary" id="showResult" disabled>항목을 선택해 주세요</button>
+  </div>
+
+  <section class="card" id="result" aria-live="polite">
+    <div class="result-head">
+      <h2>12월 31일 전 꼭 챙길 액션</h2>
+      <span class="count" id="resultCount"></span>
+    </div>
+    <div id="extra"></div>
+    <div id="actions"></div>
+    <p class="notice">※ 실제 공제 한도와 환급액은 개인 소득·부양가족·요건에 따라 달라요. 이 체크기는 2026년 귀속 기준 공개 자료를 요약한 참고용이며, 최종 금액은 홈택스 「연말정산 미리보기」나 회사 담당자·세무 전문가에게 확인하세요.</p>
+    <div class="btn-row">
+      <button type="button" class="btn btn-primary" id="copySummary">결과 요약 복사하기</button>
+      <button type="button" class="btn btn-sub" id="share" hidden>공유하기</button>
+    </div>
+  </section>
+
+  <div class="section-label"><span>마감 챙기기 도움되는 도구</span><span>초대코드 포함</span></div>
+
+  <div class="banner">
+    <a class="banner-top" href="https://pickle.com/i/L6MNF84ZSSMS" target="_blank" rel="noopener sponsored">
+      <div class="icon pk">🥒</div>
+      <div>
+        <div class="bt">일정·마감·세금 체크 귀찮다면</div>
+        <div class="bd">AI 비서 피클이 대신 챙겨줘요</div>
+      </div>
+      <span class="arrow">›</span>
+    </a>
+    <div class="code-row">
+      <span class="lbl">초대코드</span><code>L6MNF84ZSSMS</code>
+      <button type="button" class="copy-code" data-code="L6MNF84ZSSMS">복사</button>
+    </div>
+  </div>
+
+  <div class="banner">
+    <a class="banner-top" href="https://muse.ai/join" target="_blank" rel="noopener sponsored">
+      <div class="icon mu">📚</div>
+      <div>
+        <div class="bt">긴 문서·데이터 정리엔</div>
+        <div class="bd">무료 10억 토큰 Meta Muse</div>
+      </div>
+      <span class="arrow">›</span>
+    </a>
+    <div class="code-row">
+      <span class="lbl">초대코드</span><code>THMKSY</code>
+      <button type="button" class="copy-code" data-code="THMKSY">복사</button>
+    </div>
+  </div>
+
+  <footer>
+    2026년 귀속(2027년 1~2월 정산) 기준 · 서버 없이 브라우저에서만 동작하며<br>입력한 내용은 어디에도 전송되지 않아요.<br>
+    <a href="https://www.hometax.go.kr" target="_blank" rel="noopener">국세청 홈택스</a> ·
+    <a href="https://ilovegohyang.go.kr" target="_blank" rel="noopener">고향사랑e음</a>
+  </footer>
+</main>
+
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+(function(){
+  "use strict";
+
+  // ── 대상별 안내 ─────────────────────────────────────────────
+  const TARGETS = {
+    emp:  { label:"직장인", note:"회사 연말정산(2027년 1~2월)에 반영돼요. 아래 항목은 대부분 <b>12월 31일 지출·납입분까지만</b> 올해 공제돼요." },
+    free: { label:"3.3% 프리랜서", note:"연말정산이 아니라 <b>2027년 5월 종합소득세 신고</b>에서 공제를 반영해요. 카드·월세 공제는 근로자 대상이라 원칙적으로 제외돼요." },
+    both: { label:"근로+프리랜서 병행", note:"회사 연말정산 후 <b>5월 종합소득세 신고에서 근로·사업소득을 합산</b>해야 해요. 연말정산 때 빠뜨린 공제도 5월에 추가할 수 있어요." }
+  };
+
+  // ── 체크리스트 데이터 ───────────────────────────────────────
+  // targets: 표시 대상, limited: 대상은 보이지만 제한 안내
+  const ITEMS = [
+    {
+      id:"pension", name:"연금저축·IRP", badge:"세액공제",
+      desc:"12/31까지 납입분만 올해 공제. 연금저축 600만 + IRP 합산 900만 원 한도, 13.2~16.5% 세액공제",
+      targets:["emp","free","both"],
+      action:{
+        title:"연금저축·IRP 추가 납입",
+        text:"합산 900만 원 한도 안에서 부족분 납입. 총급여 5,500만 원(종합소득 4,500만 원) 이하면 16.5%, 초과면 13.2% 공제. 900만 원 꽉 채우면 최대 148.5만 원.",
+        deadline:"12/31 납입분까지 · 은행·증권사 마감시간 확인"
+      }
+    },
+    {
+      id:"hometown", name:"고향사랑기부제", badge:"전액 공제",
+      desc:"10만 원까지 전액 세액공제 + 답례품 3만 원. 2026년부터 10~20만 원 구간도 44%",
+      targets:["emp","free","both"], isNew:true,
+      action:{
+        title:"고향사랑기부 10만 원 (여유 있으면 20만 원)",
+        text:"고향사랑e음 또는 농협에서 기부(주민등록 주소지 지자체 제외). 10만 원 → 10만 원 돌려받고 답례품 3만 원. 20만 원 → 14.4만 원 공제 + 답례품 6만 원.",
+        deadline:"12/31 기부분까지"
+      }
+    },
+    {
+      id:"rent", name:"월세 세액공제", badge:"최대 17%",
+      desc:"무주택 세대 근로자, 총급여 8,000만 원 이하, 85㎡ 이하 또는 기준시가 4억 원 이하. 연 1,000만 원 한도",
+      targets:["emp","both"], limitedFor:{ free:"3.3% 프리랜서는 원칙적으로 대상이 아니에요 (성실사업자 등 일부 예외)" },
+      action:{
+        title:"월세 세액공제 서류 준비",
+        text:"임대차계약서 주소와 전입신고 주소가 같은지 확인하고, 월세 이체내역을 모아 두세요. 집주인 동의 없이 공제 가능. 총급여 5,500만 원 이하 17%, 8,000만 원 이하 15%. 2026년부터 주말부부는 각자 공제(부부 합산 1,000만 원).",
+        deadline:"12월 월세까지 반영 · 전입신고 상태 확인"
+      }
+    },
+    {
+      id:"card", name:"카드 25% 전략", badge:"소득공제",
+      desc:"총급여 25% 초과분부터 공제. 신용카드 15% vs 체크카드·현금영수증 30% (전통시장·대중교통 40%)",
+      targets:["emp","both"], limitedFor:{ free:"카드 소득공제는 근로소득자 대상이라 3.3% 프리랜서는 받을 수 없어요" },
+      action:{
+        title:"12월 결제수단 바꾸기",
+        text:"홈택스 「연말정산 미리보기」로 카드 사용액이 총급여의 25%를 넘었는지 확인. 넘었다면 남은 12월 지출은 체크카드·현금영수증으로. 아직 안 넘었다면 혜택 좋은 신용카드로 25%까지 채우기. 2026년부터 자녀 1명당 공제 한도 +50만 원.",
+        deadline:"12/31 결제분까지"
+      }
+    },
+    {
+      id:"sme", name:"중소기업 취업자 소득세 감면", badge:"해당 시",
+      desc:"중소기업에 취업한 청년(만 15~34세)은 5년간 소득세 90% 감면, 연 200만 원 한도",
+      targets:["emp","both"], limitedFor:{ free:"근로자 대상 감면이라 3.3% 프리랜서 소득에는 적용되지 않아요" },
+      action:{
+        title:"중소기업 취업자 감면 신청서 제출",
+        text:"회사에 「중소기업 취업자 소득세 감면 신청서」 제출. 고령자·장애인·경력단절여성은 3년간 70%. 이전 연도에 못 받았다면 경정청구로 소급 환급 가능.",
+        deadline:"연말정산 전 회사 제출"
+      }
+    },
+    {
+      id:"yellow", name:"노란우산공제", badge:"해당 시",
+      desc:"개인사업자·프리랜서 사업소득 공제. 사업소득금액에 따라 연 200만~600만 원 소득공제",
+      targets:["free","both"], limitedFor:{ emp:"근로소득에서는 공제되지 않아요 (사업소득이 있을 때만)" },
+      action:{
+        title:"노란우산공제 납입액 채우기",
+        text:"사업소득금액 4,000만 원 이하 600만 원, 1억 원 이하 400만 원, 초과 200만 원까지 소득공제. 연말 추가 납입분은 5월 종합소득세 신고에서 공제돼요.",
+        deadline:"12/31 납입분까지"
+      }
+    },
+    {
+      id:"amend", name:"지난 5년 놓친 공제 경정청구", badge:"환급",
+      desc:"부양가족·의료비·월세·감면 등 빠뜨린 공제는 5년 안에 경정청구로 돌려받을 수 있어요",
+      targets:["emp","free","both"],
+      action:{
+        title:"과거 5년 경정청구 확인",
+        text:"홈택스·손택스 → 세금신고 → 경정청구에서 무료로 신청. 근로자는 회사 거치지 않고 직접 가능. 가장 오래된 2021년 귀속분은 2027년 5월 31일이 기한이니 미루지 마세요.",
+        deadline:"연중 가능 · 2021년 귀속분 2027.5.31 마감"
+      }
+    }
+  ];
+
+  // ── 상태 (localStorage는 실패해도 동작) ───────────────────────
+  const KEY = "taxcheck2026";
+  let state = { target:"emp", checked:{} };
+  try { const s = JSON.parse(localStorage.getItem(KEY)); if (s && TARGETS[s.target]) state = s; } catch(e){}
+  const save = () => { try { localStorage.setItem(KEY, JSON.stringify(state)); } catch(e){} };
+
+  const $ = (s, el=document) => el.querySelector(s);
+  const $$ = (s, el=document) => Array.from(el.querySelectorAll(s));
+
+  // ── D-day ──────────────────────────────────────────────────
+  function dday(){
+    const now = new Date();
+    const end = new Date(now.getFullYear(), 11, 31);
+    const today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+    const d = Math.round((end - today) / 86400000);
+    return d;
+  }
+  const D = dday();
+  $("#dday").textContent = D > 0 ? `⏰ 12월 31일까지 D-${D}` : (D === 0 ? "⏰ 오늘이 마지막 날!" : "⏰ 12월 31일 마감");
+
+  // ── 렌더링 ─────────────────────────────────────────────────
+  const visibleItems = () => ITEMS.filter(it => it.targets.includes(state.target) || (it.limitedFor && it.limitedFor[state.target]));
+  const isLimited = it => !it.targets.includes(state.target);
+
+  function renderTarget(){
+    $$(".seg button").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.target === state.target)));
+    $("#targetNote").innerHTML = TARGETS[state.target].note;
+  }
+
+  function renderList(){
+    const list = $("#list");
+    list.innerHTML = "";
+    visibleItems().forEach(it => {
+      const limited = isLimited(it);
+      const label = document.createElement("label");
+      label.className = "item" + (limited ? " limited" : "");
+      label.innerHTML = `
+        <input type="checkbox" value="${it.id}" ${state.checked[it.id] && !limited ? "checked" : ""} ${limited ? "disabled" : ""}>
+        <span class="box" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none"><path d="M3 8.5l3.2 3L13 4.5" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+        <span>
+          <span class="t"><span class="name">${it.name}</span>
+            ${limited ? '<span class="badge warn">대상 아님</span>' : `<span class="badge">${it.badge}</span>`}
+            ${it.isNew && !limited ? '<span class="badge new">2026 확대</span>' : ""}
+          </span>
+          <span class="d" style="display:block">${it.desc}</span>
+          ${limited ? `<span class="tnote" style="display:block">${it.limitedFor[state.target]}</span>` : ""}
+        </span>`;
+      label.querySelector("input").addEventListener("change", e => {
+        state.checked[it.id] = e.target.checked; save(); updateCTA();
+        if ($("#result").classList.contains("show")) renderResult();
+      });
+      list.appendChild(label);
+    });
+    updateCTA();
+  }
+
+  const selected = () => visibleItems().filter(it => !isLimited(it) && state.checked[it.id]);
+
+  function updateCTA(){
+    const n = selected().length;
+    const btn = $("#showResult");
+    btn.disabled = n === 0;
+    btn.textContent = n ? `${n}개 항목 액션 리스트 보기` : "항목을 선택해 주세요";
+    const selectable = visibleItems().filter(it => !isLimited(it));
+    $("#toggleAll").textContent = selectable.every(it => state.checked[it.id]) ? "전체 해제" : "전체 선택";
+  }
+
+  function renderResult(){
+    const sel = selected();
+    $("#resultCount").textContent = `${sel.length}개`;
+    const extra = state.target === "emp" ? "" :
+      `<div class="extra">📅 ${state.target === "free" ? "프리랜서" : "병행"}는 <b>2027년 5월 종합소득세 신고</b>에서 이 공제들을 직접 넣어야 환급돼요. 납입·기부 증명서를 꼭 보관하세요.</div>`;
+    $("#extra").innerHTML = extra;
+    $("#actions").innerHTML = sel.length ? sel.map((it, i) => `
+      <div class="action">
+        <span class="num">${i+1}</span>
+        <div>
+          <div class="at">${it.action.title}</div>
+          <div class="ad">${it.action.text}</div>
+          <span class="deadline">⏰ ${it.action.deadline}</span>
+        </div>
+      </div>`).join("") : '<p class="empty">체크한 항목이 없어요</p>';
+  }
+
+  function summaryText(){
+    const sel = selected();
+    const head = D > 0 ? `D-${D}` : "마감 임박";
+    let t = `📌 2026 연말정산 12월 마감 체크 (${head})\n대상: ${TARGETS[state.target].label}\n\n✅ 12월 31일 전 할 일\n`;
+    sel.forEach((it, i) => { t += `${i+1}. ${it.action.title} — ${it.action.deadline}\n`; });
+    if (state.target !== "emp") t += `\n📅 프리랜서 소득분은 2027년 5월 종합소득세 신고 때 공제 반영\n`;
+    t += `\n※ 실제 공제 한도·환급액은 개인 소득과 요건에 따라 달라요. 홈택스 연말정산 미리보기로 꼭 확인하세요.`;
+    if (/^https?:/.test(location.href)) t += `\n\n👉 나도 체크해보기: ${location.origin + location.pathname}`;
+    return t;
+  }
+
+  // ── 클립보드 & 토스트 ───────────────────────────────────────
+  let toastTimer;
+  function toast(msg){
+    const el = $("#toast"); el.textContent = msg; el.classList.add("show");
+    clearTimeout(toastTimer); toastTimer = setTimeout(() => el.classList.remove("show"), 1800);
+  }
+  async function copy(text){
+    try { await navigator.clipboard.writeText(text); return true; }
+    catch(e){
+      const ta = document.createElement("textarea");
+      ta.value = text; ta.setAttribute("readonly",""); ta.style.position="fixed"; ta.style.top="-1000px";
+      document.body.appendChild(ta); ta.select(); ta.setSelectionRange(0, text.length);
+      let ok = false; try { ok = document.execCommand("copy"); } catch(_){}
+      document.body.removeChild(ta); return ok;
+    }
+  }
+
+  // ── 이벤트 ─────────────────────────────────────────────────
+  $$(".seg button").forEach(b => b.addEventListener("click", () => {
+    state.target = b.dataset.target; save(); renderTarget(); renderList();
+    if ($("#result").classList.contains("show")) renderResult();
+  }));
+  $("#toggleAll").addEventListener("click", () => {
+    const selectable = visibleItems().filter(it => !isLimited(it));
+    const all = selectable.every(it => state.checked[it.id]);
+    selectable.forEach(it => state.checked[it.id] = !all);
+    save(); renderList();
+    if ($("#result").classList.contains("show")) renderResult();
+  });
+  $("#showResult").addEventListener("click", () => {
+    renderResult(); const r = $("#result"); r.classList.add("show");
+    r.scrollIntoView({ behavior:"smooth", block:"start" });
+  });
+  $("#copySummary").addEventListener("click", async () => {
+    toast(await copy(summaryText()) ? "결과 요약을 복사했어요. 카톡·스레드에 붙여넣기!" : "복사에 실패했어요. 다시 시도해 주세요");
+  });
+  if (navigator.share) {
+    const sb = $("#share"); sb.hidden = false;
+    sb.addEventListener("click", () => navigator.share({ title:document.title, text:summaryText() }).catch(()=>{}));
+  }
+  $$(".copy-code").forEach(b => b.addEventListener("click", async () => {
+    const ok = await copy(b.dataset.code);
+    toast(ok ? `초대코드 ${b.dataset.code} 복사 완료` : "복사에 실패했어요");
+    if (ok) { b.textContent = "복사됨 ✓"; setTimeout(() => b.textContent = "복사", 1500); }
+  }));
+
+  renderTarget(); renderList();
+})();
+</script>
+</body>
+</html>
